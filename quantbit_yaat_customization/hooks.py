@@ -279,3 +279,88 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+doctype_js = {
+    "Opportunity": "public/js/opportunity.js",
+    "Quotation": "public/js/quotation.js",
+    "Sales Order": "public/js/sales_order.js",
+    "Delivery Note": "public/js/delivery_note.js",
+    "Sales Invoice": "public/js/sales_invoice.js",
+    "Purchase Receipt": "public/js/purchase_receipt.js",
+    "Purchase Invoice": "public/js/purchase_invoice.js",
+    "Project": "public/js/project.js",
+    "Material Request": "public/js/material_request.js",
+    "Supplier Quotation": "public/js/supplier_quotation.js",
+    "Purchase Order": "public/js/purchase_order.js",
+    "Payment Entry": "public/js/payment_entry.js",
+}
+doc_events = {
+    "Estimation": {
+        "after_insert": "quantbit_yaat_customization.quantbit_yaat_customization.api.create_estimation_from_quotation.link_estimation_to_opportunity"
+    },
+    "Delivery Note": {"validate": "quantbit_yaat_customization.quantbit_yaat_customization.api.dimension_validation.validate_dimensions"},
+    "Sales Invoice": {"validate": "quantbit_yaat_customization.quantbit_yaat_customization.api.dimension_validation.validate_dimensions"},
+    "Supplier Quotation": {"validate": "quantbit_yaat_customization.quantbit_yaat_customization.api.dimension_validation.validate_dimensions"},
+    "Purchase Order": {"validate": "quantbit_yaat_customization.quantbit_yaat_customization.api.dimension_validation.validate_dimensions"},
+    "Purchase Receipt": {"validate": "quantbit_yaat_customization.quantbit_yaat_customization.api.dimension_validation.validate_dimensions"},
+    "Purchase Invoice": {"validate": "quantbit_yaat_customization.quantbit_yaat_customization.api.dimension_validation.validate_dimensions"},
+    "Payment Entry": {"validate": "quantbit_yaat_customization.quantbit_yaat_customization.api.dimension_validation.validate_dimensions"},
+}
+
+override_whitelisted_methods = {
+    "frappe.desk.query_report.get_script": "quantbit_yaat_customization.quantbit_yaat_customization.api.supplier_quotation_comparison.get_script"
+}
+
+fixtures = [
+    {
+        "dt": "Custom Field",
+        "filters": [
+            ["fieldname", "in", ["custom_division", "custom_project", "custom_quotation"]],
+            [
+                "dt",
+                "in",
+                [
+                    "Lead",
+                    "Opportunity",
+                    "Estimation",
+                    "Quotation",
+                    "Project",
+                    "Sales Order",
+                    "Delivery Note",
+                    "Sales Invoice",
+                    "Material Request",
+                    "Material Request Item",
+                    "Supplier Quotation",
+                    "Purchase Order",
+                    "Purchase Receipt",
+                    "Purchase Invoice",
+                    "Stock Entry",
+                    "Payment Entry",
+                ],
+            ],
+        ],
+    },
+    {
+        "dt": "Property Setter",
+        "filters": [
+            [
+                "doc_type",
+                "in",
+                [
+                    "Sales Order",
+                    "Delivery Note",
+                    "Sales Invoice",
+                    "Purchase Order",
+                    "Purchase Receipt",
+                    "Purchase Invoice",
+                    "Supplier Quotation",
+                    "Material Request Item",
+                    "Stock Entry",
+                    "Payment Entry",
+                ],
+            ],
+            ["field_name", "in", ["project", "accounting_dimensions_section"]],
+            ["property", "in", ["reqd", "collapsible"]],
+        ],
+    },
+]

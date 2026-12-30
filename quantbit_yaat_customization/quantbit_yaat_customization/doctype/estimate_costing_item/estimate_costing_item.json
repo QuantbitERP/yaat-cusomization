@@ -1,0 +1,140 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-12-28 12:12:05.927599",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "is_parent",
+  "set_name",
+  "item_name",
+  "brand",
+  "currency",
+  "qty",
+  "discount_percentage",
+  "conv",
+  "cd",
+  "column_break_jvuw",
+  "uom",
+  "fr",
+  "adj",
+  "finc",
+  "list_price"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "is_parent",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Parent"
+  },
+  {
+   "fieldname": "column_break_jvuw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "bold": 1,
+   "fieldname": "set_name",
+   "fieldtype": "Link",
+   "in_import_template": 1,
+   "in_list_view": 1,
+   "label": "Set Name",
+   "options": "Item",
+   "search_index": 1
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Item Name",
+   "print_hide": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Brand"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Currency"
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Qty"
+  },
+  {
+   "fieldname": "discount_percentage",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "Disc"
+  },
+  {
+   "fieldname": "conv",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "CONV"
+  },
+  {
+   "fieldname": "cd",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "CD"
+  },
+  {
+   "fieldname": "uom",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "UOM",
+   "options": "UOM"
+  },
+  {
+   "fieldname": "fr",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "FR"
+  },
+  {
+   "fieldname": "adj",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "ADJ"
+  },
+  {
+   "fieldname": "finc",
+   "fieldtype": "Percent",
+   "in_list_view": 1,
+   "label": "FINC"
+  },
+  {
+   "fieldname": "list_price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "List Price"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-28 12:40:04.251876",
+ "modified_by": "Administrator",
+ "module": "Quantbit Yaat Customization",
+ "name": "Estimate Costing Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
