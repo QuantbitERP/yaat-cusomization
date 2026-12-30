@@ -1,10 +1,9 @@
 app_name = "quantbit_yaat_customization"
-app_title = "Quantbit Yaat Customization"
-app_publisher = "Quantbit Technologies PVT Ltd"
-app_description = "Quantbit Yaat Customization"
-app_email = "support@quantbit.io"
+app_title = "Yaat Customization"
+app_publisher = "ERPX Solutions"
+app_description = "Yaat Customization"
+app_email = "support@erpxsolutions.com"
 app_license = "mit"
-
 # Apps
 # ------------------
 
@@ -310,54 +309,15 @@ doc_events = {
 
 fixtures = [
     {
-        "dt": "Custom Field",
-        "filters": [
-            ["fieldname", "in", ["custom_division", "custom_project", "custom_quotation"]],
-            [
-                "dt",
-                "in",
-                [
-                    "Lead",
-                    "Opportunity",
-                    "Estimation",
-                    "Quotation",
-                    "Project",
-                    "Sales Order",
-                    "Delivery Note",
-                    "Sales Invoice",
-                    "Material Request",
-                    "Material Request Item",
-                    "Supplier Quotation",
-                    "Purchase Order",
-                    "Purchase Receipt",
-                    "Purchase Invoice",
-                    "Stock Entry",
-                    "Payment Entry",
-                ],
-            ],
-        ],
+        "doctype": "Custom Field",
+        "filters": [["module", "=", "Quantbit Yaat Customization"]],
     },
     {
-        "dt": "Property Setter",
-        "filters": [
-            [
-                "doc_type",
-                "in",
-                [
-                    "Sales Order",
-                    "Delivery Note",
-                    "Sales Invoice",
-                    "Purchase Order",
-                    "Purchase Receipt",
-                    "Purchase Invoice",
-                    "Supplier Quotation",
-                    "Material Request Item",
-                    "Stock Entry",
-                    "Payment Entry",
-                ],
-            ],
-            ["field_name", "in", ["project", "accounting_dimensions_section"]],
-            ["property", "in", ["reqd", "collapsible"]],
-        ],
+        "doctype": "Property Setter",
+        "filters": [["module", "=", "Quantbit Yaat Customization"]],
     },
+    {
+            "doctype": "Translation",
+            "filters": [["name", "in", "rtl9jn6ua3"]],
+        },
 ]
