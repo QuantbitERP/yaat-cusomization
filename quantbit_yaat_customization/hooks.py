@@ -306,6 +306,9 @@ doc_events = {
     "Payment Entry": {"validate": "quantbit_yaat_customization.quantbit_yaat_customization.api.dimension_validation.validate_dimensions"},
 }
 
+override_whitelisted_methods = {
+    "frappe.desk.query_report.run": "quantbit_yaat_customization.public.purchase_register.run",
+}
 
 fixtures = [
     {
