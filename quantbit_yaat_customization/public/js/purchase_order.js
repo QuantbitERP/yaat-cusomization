@@ -24,11 +24,11 @@
 				const project_field = doctype === "Material Request" ? "custom_project" : "project";
 				const result = await frappe.db.get_value(doctype, name, [
 					project_field,
-					"custom_division",
+					"division",
 				]);
 				return {
 					project: result.message?.[project_field] || "",
-					custom_division: result.message?.custom_division || "",
+					division: result.message?.division || "",
 					from_material_request: doctype === "Material Request",
 				};
 			})
@@ -45,7 +45,7 @@
 		}
 
 		let project_value = get_consistent_value("project", "Project");
-		const division_value = get_consistent_value("custom_division", "Division");
+		const division_value = get_consistent_value("division", "Division");
 
 		if (project_value && source_docs.some((source) => source.from_material_request)) {
 			let project = await frappe.db.get_value("Project", project_value, "name");
@@ -62,7 +62,7 @@
 
 		await Promise.all([
 			frm.set_value("project", project_value),
-			frm.set_value("custom_division", division_value),
+			frm.set_value("division", division_value),
 		]);
 	}
 

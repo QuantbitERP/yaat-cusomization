@@ -14,7 +14,7 @@
 			material_request_names.map(async (name) => {
 				const result = await frappe.db.get_value("Material Request", name, [
 					"custom_project",
-					"custom_division",
+					"division",
 				]);
 				return result.message || {};
 			})
@@ -31,7 +31,7 @@
 		}
 
 		let project_value = get_consistent_value("custom_project", "Project");
-		const division_value = get_consistent_value("custom_division", "Division");
+		const division_value = get_consistent_value("division", "Division");
 		if (project_value) {
 			let match = await frappe.db.get_value("Project", project_value, "name");
 			if (!match.message?.name) {
@@ -48,7 +48,7 @@
 
 		await Promise.all([
 			frm.set_value("project", project_value),
-			frm.set_value("custom_division", division_value),
+			frm.set_value("division", division_value),
 		]);
 	}
 

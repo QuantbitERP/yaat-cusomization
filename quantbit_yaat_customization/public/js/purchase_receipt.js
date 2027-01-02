@@ -14,7 +14,7 @@
 			purchase_order_names.map(async (name) => {
 				const result = await frappe.db.get_value("Purchase Order", name, [
 					"project",
-					"custom_division",
+					"division",
 				]);
 				return result.message || {};
 			})
@@ -32,7 +32,7 @@
 
 		await Promise.all([
 			frm.set_value("project", get_consistent_value("project", "Project")),
-			frm.set_value("custom_division", get_consistent_value("custom_division", "Division")),
+			frm.set_value("division", get_consistent_value("division", "Division")),
 		]);
 	}
 
