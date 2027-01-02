@@ -16,7 +16,7 @@
 		};
 		const target_fields = {
 			project: "project",
-			division: "custom_division",
+			division: "division",
 		};
 
 		for (const dimension of ["project", "division"]) {

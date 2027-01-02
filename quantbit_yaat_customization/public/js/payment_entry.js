@@ -2,11 +2,11 @@
 	const SOURCE_FIELDS = {
 		"Purchase Invoice": {
 			project: "project",
-			division: "custom_division",
+			division: "division",
 		},
 		"Sales Invoice": {
 			project: "project",
-			division: "custom_division",
+			division: "division",
 		},
 	};
 
@@ -47,7 +47,7 @@
 
 		await Promise.all([
 			frm.set_value("project", get_consistent_value("project", "Project")),
-			frm.set_value("custom_division", get_consistent_value("division", "Division")),
+			frm.set_value("division", get_consistent_value("division", "Division")),
 		]);
 	}
 
